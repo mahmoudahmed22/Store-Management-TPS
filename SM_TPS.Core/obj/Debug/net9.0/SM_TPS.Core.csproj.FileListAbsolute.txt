@@ -1,0 +1,11 @@
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\bin\Debug\net9.0\SM_TPS.Core.deps.json
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\bin\Debug\net9.0\SM_TPS.Core.dll
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\bin\Debug\net9.0\SM_TPS.Core.pdb
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\obj\Debug\net9.0\SM_TPS.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\obj\Debug\net9.0\SM_TPS.Core.AssemblyInfoInputs.cache
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\obj\Debug\net9.0\SM_TPS.Core.AssemblyInfo.cs
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\obj\Debug\net9.0\SM_TPS.Core.csproj.CoreCompileInputs.cache
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\obj\Debug\net9.0\SM_TPS.Core.dll
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\obj\Debug\net9.0\refint\SM_TPS.Core.dll
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\obj\Debug\net9.0\SM_TPS.Core.pdb
+C:\Users\mfoli\Downloads\26-5-2026MF\SM_TPS.Core\obj\Debug\net9.0\ref\SM_TPS.Core.dll

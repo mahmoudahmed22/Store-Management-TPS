@@ -1,0 +1,158 @@
+<Window x:Class="SM_TPS.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:vm="clr-namespace:SM_TPS.UI.ViewModels"
+        xmlns:vm_inv="clr-namespace:SM_TPS.UI.ViewModels.Inventory"
+        xmlns:vm_txn="clr-namespace:SM_TPS.UI.ViewModels.Transaction"
+        xmlns:vm_hist="clr-namespace:SM_TPS.UI.ViewModels.History"
+        xmlns:views_inv="clr-namespace:SM_TPS.UI.Views.Inventory"
+        xmlns:views_txn="clr-namespace:SM_TPS.UI.Views.Transaction"
+        xmlns:views_hist="clr-namespace:SM_TPS.UI.Views.History"
+        Title="SM-TPS  |  Store Management &amp; Transaction Processing"
+        Height="800" Width="1300" MinHeight="600" MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgDeepBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             SIDEBAR — Navigation Rail
+        ═══════════════════════════════════════════════════════════════════ -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarGradientBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+            <DockPanel>
+
+                <!-- Brand / Logo -->
+                <Border DockPanel.Dock="Top" Padding="20,28,20,20">
+                    <StackPanel>
+                        <TextBlock FontFamily="Segoe UI" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource AccentPrimaryBrush}">
+                            SM<Run Foreground="White">-TPS</Run>
+                        </TextBlock>
+                        <TextBlock Text="Store Management System"
+                                   FontFamily="Segoe UI" FontSize="10"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Separator DockPanel.Dock="Top"/>
+
+                <!-- Footer -->
+                <Border DockPanel.Dock="Bottom" Padding="20,16">
+                    <TextBlock FontFamily="Segoe UI" FontSize="10"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               Text="v1.0.0  ·  .NET 9  ·  WPF MVVM"/>
+                </Border>
+
+                <!-- Navigation -->
+                <StackPanel Margin="8,12">
+                    <TextBlock Text="MODULES" Style="{StaticResource TextMuted}"
+                               Margin="16,0,0,8" FontSize="10" FontWeight="SemiBold"/>
+
+                    <!-- Inventory -->
+                    <Button Command="{Binding NavigateInventoryCommand}" x:Name="NavInventory">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource NavButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ActiveModule}" Value="Inventory">
+                                        <Setter Property="Background" Value="{StaticResource BgElevatedBrush}"/>
+                                        <Setter Property="Foreground" Value="{StaticResource AccentPrimaryBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📦" FontSize="16" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Inventory" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Sales Terminal -->
+                    <Button Command="{Binding NavigateTransactionCommand}" x:Name="NavTransaction">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource NavButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ActiveModule}" Value="Transaction">
+                                        <Setter Property="Background" Value="{StaticResource BgElevatedBrush}"/>
+                                        <Setter Property="Foreground" Value="{StaticResource AccentPrimaryBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🛒" FontSize="16" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Sales Terminal" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- History -->
+                    <Button Command="{Binding NavigateHistoryCommand}" x:Name="NavHistory">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource NavButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ActiveModule}" Value="History">
+                                        <Setter Property="Background" Value="{StaticResource BgElevatedBrush}"/>
+                                        <Setter Property="Foreground" Value="{StaticResource AccentPrimaryBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📋" FontSize="16" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="History &amp; Audit" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ══════════════════════════════════════════════════════════════════
+             MAIN CONTENT AREA
+        ═══════════════════════════════════════════════════════════════════ -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar -->
+            <Border Grid.Row="0" Background="{StaticResource BgSurfaceBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1"
+                    Padding="28,14">
+                <Grid>
+                    <TextBlock Text="{Binding ActiveModule, StringFormat='⚡ {0}'}"
+                               FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{StaticResource AccentPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                               FontFamily="Segoe UI" FontSize="12"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               Text="{Binding Source={x:Static sys:DateTime.Now},
+                                             StringFormat={}{0:dddd, MMMM d, yyyy}}"/>
+                </Grid>
+            </Border>
+
+            <!-- Content Host: routes CurrentView (a ViewModel) to the matching UserControl View -->
+            <ContentControl Grid.Row="1" Content="{Binding CurrentView}" Margin="28">
+                <ContentControl.Resources>
+                    <!-- Each DataTemplate maps a ViewModel TYPE → its View (UserControl) -->
+                    <DataTemplate DataType="{x:Type vm_inv:InventoryViewModel}">
+                        <views_inv:InventoryView/>
+                    </DataTemplate>
+                    <DataTemplate DataType="{x:Type vm_txn:TransactionViewModel}">
+                        <views_txn:TransactionView/>
+                    </DataTemplate>
+                    <DataTemplate DataType="{x:Type vm_hist:HistoryViewModel}">
+                        <views_hist:HistoryView/>
+                    </DataTemplate>
+                </ContentControl.Resources>
+            </ContentControl>
+        </Grid>
+    </Grid>
+</Window>
